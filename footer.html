@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>براندات رياضية | المجموعات الحصرية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #03a9f4;
+            --bg-deep: #020617;
+            --card-bg: #0f172a;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* --- قسم المنتجات (Products Section) --- */
+        .products-section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-header p {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+        }
+
+        /* حاوية التصنيفات */
+        .collection-group {
+            margin-bottom: 80px;
+        }
+
+        .collection-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-right: 5px solid var(--primary-blue);
+            padding-right: 15px;
+        }
+
+        /* شبكة المنتجات */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-blue);
+            box-shadow: 0 20px 40px rgba(3, 169, 244, 0.15);
+        }
+
+        /* صورة المنتج */
+        .product-image {
+            position: relative;
+            height: 350px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        /* ملصق الخصم أو النوع */
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-blue);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        /* معلومات المنتج */
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .product-price {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+        }
+
+        /* زر إضافة للسلة السريع */
+        .quick-add {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--primary-blue);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: 700;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .product-card:hover .quick-add {
+            transform: translateY(0);
+        }
+
+        /* --- تنسيقات الفوتر (نفس الكود السابق مع دمج الألوان) --- */
+        .main-footer {
+            background-color: #050a15;
+            color: var(--text-dim);
+            padding: 80px 5% 30px;
+            border-top: 1px solid rgba(3, 169, 244, 0.1);
+            position: relative;
+        }
+
+        .footer-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+            gap: 50px;
+        }
+
+        .f-col h3 { color: white; margin-bottom: 25px; display: flex; align-items: center; gap: 10px; }
+        .f-col h3::before { content: ""; width: 4px; height: 18px; background: var(--primary-blue); border-radius: 2px; }
+
+        .f-links { list-style: none; }
+        .f-links li { margin-bottom: 12px; }
+        .f-links li a { color: var(--text-dim); text-decoration: none; transition: 0.3s; font-size: 0.9rem; }
+        .f-links li a:hover { color: var(--primary-blue); padding-right: 8px; }
+
+        .social-icons { display: flex; gap: 15px; margin-top: 20px; }
+        .social-icons a { width: 35px; height: 35px; background: rgba(255,255,255,0.05); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: 0.3s; }
+        .social-icons a:hover { background: var(--primary-blue); transform: translateY(-3px); }
+
+        .newsletter-box { background: var(--card-bg); padding: 25px; border-radius: 20px; }
+        .f-input-group { display: flex; background: #050a15; padding: 5px; border-radius: 10px; margin-top: 15px; border: 1px solid rgba(255,255,255,0.1); }
+        .f-input-group input { background: transparent; border: none; padding: 10px; color: white; flex: 1; outline: none; }
+        .f-input-group button { background: var(--primary-blue); color: white; border: none; padding: 0 20px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+
+        .f-bottom { margin-top: 50px; padding-top: 25px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; font-size: 0.8rem; }
+
+        @media (max-width: 992px) {
+            .footer-wrapper { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 600px) {
+            .footer-wrapper { grid-template-columns: 1fr; text-align: center; }
+            .f-col h3 { justify-content: center; }
+            .social-icons { justify-content: center; }
+            .f-bottom { flex-direction: column; gap: 15px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="products-section">
+        <div class="section-header">
+            <h2>مجموعاتنا المختارة</h2>
+            <p>أداء لا يضاهى مع أحدث تقنيات الأزياء الرياضية</p>
+        </div>
+
+        <div class="collection-group">
+            <h3 class="collection-title">أحذية النخبة (Footwear)</h3>
+            <div class="product-grid">
+                <div class="product-card">
+                    <span class="badge">جديد</span>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=600" alt="حذاء">
+                        <a href="#" class="quick-add">إضافة سريعة +</a>
+                    </div>
+                    <div class="product-info">
+                        <h4>حذاء الجري "برو سبيد"</h4>
+                        <div class="product-price">450 ر.س</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=600" alt="حذاء">
+                        <a href="#" class="quick-add">إضافة سريعة +</a>
+                    </div>
+                    <div class="product-info">
+                        <h4>نايك إير زوم - أخضر</h4>
+                        <div class="product-price">590 ر.س</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=600" alt="حذاء">
+                        <a href="#" class="quick-add">إضافة سريعة +</a>
+                    </div>
+                    <div class="product-info">
+                        <h4>حذاء التمارين الشاقة</h4>
+                        <div class="product-price">320 ر.س</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="collection-group">
+            <h3 class="collection-title">الملابس الرياضية (Apparel)</h3>
+            <div class="product-grid">
+                <div class="product-card">
+                    <span class="badge">خصم 20%</span>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=600" alt="تيشيرت">
+                        <a href="#" class="quick-add">إضافة سريعة +</a>
+                    </div>
+                    <div class="product-info">
+                        <h4>تيشيرت ضاغط للتمارين</h4>
+                        <div class="product-price">180 ر.س</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600" alt="هودي">
+                        <a href="#" class="quick-add">إضافة سريعة +</a>
+                    </div>
+                    <div class="product-info">
+                        <h4>هودي رياضي شتوي</h4>
+                        <div class="product-price">250 ر.س</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?q=80&w=600" alt="بنطلون">
+                        <a href="#" class="quick-add">إضافة سريعة +</a>
+                    </div>
+                    <div class="product-info">
+                        <h4>بنطلون يوغا "بريميوم"</h4>
+                        <div class="product-price">140 ر.س</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-wrapper">
+            <div class="f-col f-brand-info">
+                <h2 style="color: white; margin-bottom: 20px;">براندات رياضية</h2>
+                <p>نحن نوفر لك القوة والأناقة في آن واحد. استكشف مجموعتنا المختارة من أفضل المعدات الرياضية.</p>
+                <div class="social-icons">
+                    <a href="#">𝕏</a>
+                    <a href="#">📸</a>
+                    <a href="#">📘</a>
+                </div>
+            </div>
+
+            <div class="f-col">
+                <h3>روابط سريعة</h3>
+                <ul class="f-links">
+                    <li><a href="#">الأكثر مبيعاً</a></li>
+                    <li><a href="#">وصلنا حديثاً</a></li>
+                    <li><a href="#">العروض الخاصة</a></li>
+                </ul>
+            </div>
+
+            <div class="f-col">
+                <h3>الدعم</h3>
+                <ul class="f-links">
+                    <li><a href="#">تتبع الطلب</a></li>
+                    <li><a href="#">سياسة الاسترجاع</a></li>
+                    <li><a href="#">فروعنا</a></li>
+                </ul>
+            </div>
+
+            <div class="f-col">
+                <div class="newsletter-box">
+                    <h3>النشرة البريدية</h3>
+                    <p>اشترك للحصول على خصم 15%</p>
+                    <form class="f-input-group">
+                        <input type="email" placeholder="بريدك الإلكتروني">
+                        <button type="submit">انضم</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="f-bottom">
+            <p>© 2026 براندات رياضية. جميع الحقوق محفوظة.</p>
+            <div style="display: flex; gap: 15px;">
+                <a href="#" style="color: inherit; text-decoration: none;">الخصوصية</a>
+                <a href="#" style="color: inherit; text-decoration: none;">الشروط</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

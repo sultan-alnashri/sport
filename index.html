@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>براندات رياضية | الأداء الأقصى</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #03a9f4;
+            --accent-cyan: #00e5ff;
+            --text-white: #ffffff;
+            --bg-dark: #020617;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        /* --- قسم البنر السينمائي --- */
+        .hero-banner {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        /* تنسيق الفيديو ليكون مريحاً للعين وكامل الوضوح */
+        .video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .video-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.8) contrast(1.1); /* تحسين ألوان الفيديو برمجياً */
+        }
+
+        /* طبقة تظليل سينمائية متدرجة (Vignette Effect) */
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(
+                circle at center,
+                rgba(2, 6, 23, 0.2) 0%,
+                rgba(2, 6, 23, 0.8) 100%
+            );
+            z-index: 2;
+        }
+
+        /* --- الكرت التسويقي بتصميم زجاجي عصري --- */
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            width: 90%;
+            max-width: 900px;
+            padding: 50px 30px;
+            border-radius: 30px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            opacity: 0;
+            transform: scale(0.9) translateY(40px);
+            transition: all 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .hero-content.active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, #fff 30%, var(--primary-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 2vw, 1.4rem);
+            color: #cbd5e1;
+            margin-bottom: 40px;
+            font-weight: 400;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        /* زر الأكشن الاحترافي */
+        .cta-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 50px;
+            background: var(--primary-blue);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(3, 169, 244, 0.3);
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transition: 0.6s;
+        }
+
+        .cta-btn:hover::before {
+            left: 100%;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            background: #fff;
+            color: var(--bg-dark);
+            box-shadow: 0 20px 40px rgba(255, 255, 255, 0.2);
+        }
+
+        /* التموجات السفلية بنمط ناعم */
+        .waves-bottom {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            line-height: 0;
+            z-index: 5;
+        }
+
+        .waves-bottom svg {
+            width: 100%;
+            height: 80px;
+            fill: var(--bg-dark);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                padding: 40px 20px;
+                background: transparent;
+                backdrop-filter: none;
+                border: none;
+            }
+            .hero-content h1 { font-size: 2.8rem; }
+            .waves-bottom svg { height: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="header-placeholder"></div>
+
+    <main class="hero-banner">
+        <div class="video-container">
+            <video autoplay muted loop playsinline class="video-bg">
+                <source src="medai/22.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content" id="heroCard">
+            <h1>تحدى <span>حدودك اليوم</span></h1>
+            <p>انطلق بقوة مع تشكيلة النخبة لعام 2026. تكنولوجيا رياضية متطورة تلتقي بتصميم عصري جريء.</p>
+            
+            <a href="#" class="cta-btn">
+                <span>ابدأ رحلتك الآن</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </a>
+        </div>
+
+        <div class="waves-bottom">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V46.35C50.63,65.07,101.32,77.21,153.15,82.48,210.33,88.29,266.36,66,321.39,56.44Z"></path>
+            </svg>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // دالة جلب المكونات
+        async function loadComponent(id, file, executeScripts = false) {
+            try {
+                const response = await fetch(file);
+                if (!response.ok) return;
+                const html = await response.text();
+                const container = document.getElementById(id);
+                container.innerHTML = html;
+                
+                if (executeScripts) {
+                    const scripts = container.querySelectorAll('script');
+                    scripts.forEach(s => {
+                        const newScript = document.createElement("script");
+                        newScript.text = s.text;
+                        document.body.appendChild(newScript);
+                    });
+                }
+            } catch (err) { console.error(err); }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadComponent('header-placeholder', 'header.html', true);
+            loadComponent('footer-placeholder', 'footer.html');
+
+            // تفعيل حركة الظهور بعد 500ms
+            setTimeout(() => {
+                document.getElementById('heroCard').classList.add('active');
+            }, 500);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+<style>
+    :root {
+        --header-bg: rgba(227, 242, 253, 0.85);
+        --logo-color: #0d47a1;
+        --link-color: #455a64;
+        --accent-blue: #03a9f4;
+        --neon-glow: rgba(3, 169, 244, 0.5);
+        --mobile-panel-bg: rgba(255, 255, 255, 0.96);
+        --overlay-bg: rgba(13, 27, 42, 0.38);
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    .main-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 5%;
+        box-sizing: border-box;
+        z-index: 1000;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(3, 169, 244, 0.1);
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%230d47a1' fill-opacity='0.05' fill-rule='evenodd'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3Cpath d='M55 55l-5-5m0 5l5-5M15 15l-5-5m0 5l5-5' stroke='%230d47a1' stroke-opacity='0.05'/%3E%3C/g%3E%3C/svg%3E");
+        background-color: var(--header-bg);
+    }
+
+    .header-scrolled {
+        background-color: rgba(255, 255, 255, 0.98);
+        padding: 6px 5%;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo-box {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        text-decoration: none;
+        z-index: 1002;
+    }
+
+    .logo-image-container {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid var(--accent-blue);
+        box-shadow: 0 0 15px var(--neon-glow);
+        transition: transform 0.3s ease;
+        background-color: #000;
+        flex-shrink: 0;
+    }
+
+    .logo-image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: scale 0.5s ease;
+    }
+
+    .logo-box:hover .logo-image-container {
+        transform: rotate(5deg) scale(1.05);
+    }
+
+    .logo-box:hover img {
+        scale: 1.1;
+    }
+
+    .logo-text {
+        font-size: 22px;
+        font-weight: 900;
+        color: var(--logo-color);
+        letter-spacing: -0.5px;
+        white-space: nowrap;
+    }
+
+    .nav-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .nav-list {
+        display: flex;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        gap: 5px;
+    }
+
+    .nav-list a {
+        text-decoration: none;
+        color: var(--link-color);
+        font-weight: 700;
+        font-size: 0.95rem;
+        padding: 10px 18px;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+    }
+
+    .nav-list a:hover,
+    .nav-list a.active {
+        color: var(--accent-blue);
+        background: rgba(3, 169, 244, 0.08);
+    }
+
+    .login-btn {
+        background: var(--logo-color);
+        color: white;
+        padding: 10px 24px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(13, 71, 161, 0.2);
+        white-space: nowrap;
+    }
+
+    .login-btn:hover {
+        background: var(--accent-blue);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px var(--neon-glow);
+    }
+
+    /* زر البرجر */
+    .menu-toggle {
+        display: none;
+        width: 48px;
+        height: 48px;
+        border: none;
+        background: rgba(3, 169, 244, 0.10);
+        border: 1px solid rgba(3, 169, 244, 0.16);
+        border-radius: 14px;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 5px;
+        transition: all 0.3s ease;
+        z-index: 1002;
+    }
+
+    .menu-toggle:hover {
+        background: rgba(3, 169, 244, 0.16);
+        box-shadow: 0 0 15px rgba(3, 169, 244, 0.12);
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 22px;
+        height: 2.5px;
+        background: var(--logo-color);
+        border-radius: 10px;
+        transition: all 0.35s ease;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: translateY(7.5px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-7.5px) rotate(-45deg);
+    }
+
+    /* طبقة التعتيم */
+    .mobile-overlay {
+        position: fixed;
+        inset: 0;
+        background: var(--overlay-bg);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.35s ease;
+        z-index: 998;
+    }
+
+    .mobile-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* القائمة الجانبية */
+    .mobile-menu {
+        position: fixed;
+        top: 0;
+        right: -320px;
+        width: 300px;
+        max-width: 85%;
+        height: 100vh;
+        background: var(--mobile-panel-bg);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.14);
+        z-index: 999;
+        transition: right 0.38s ease;
+        padding: 24px 20px 28px;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        border-left: 1px solid rgba(3, 169, 244, 0.10);
+    }
+
+    .mobile-menu.open {
+        right: 0;
+    }
+
+    .mobile-menu-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(3, 169, 244, 0.10);
+    }
+
+    .mobile-menu-title {
+        font-size: 1.1rem;
+        font-weight: 900;
+        color: var(--logo-color);
+    }
+
+    .mobile-close {
+        width: 42px;
+        height: 42px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        background: rgba(3, 169, 244, 0.08);
+        color: var(--logo-color);
+        font-size: 22px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+    .mobile-close:hover {
+        background: rgba(3, 169, 244, 0.14);
+    }
+
+    .mobile-nav-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .mobile-nav-list a {
+        display: block;
+        text-decoration: none;
+        color: var(--link-color);
+        font-weight: 800;
+        font-size: 1rem;
+        padding: 14px 16px;
+        border-radius: 16px;
+        background: rgba(3, 169, 244, 0.04);
+        transition: all 0.28s ease;
+    }
+
+    .mobile-nav-list a:hover,
+    .mobile-nav-list a.active {
+        color: var(--accent-blue);
+        background: rgba(3, 169, 244, 0.10);
+        transform: translateX(-3px);
+    }
+
+    .mobile-login {
+        margin-top: 20px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        background: var(--logo-color);
+        color: white;
+        text-decoration: none;
+        font-weight: 800;
+        padding: 14px 18px;
+        border-radius: 16px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(13, 71, 161, 0.18);
+    }
+
+    .mobile-login:hover {
+        background: var(--accent-blue);
+        box-shadow: 0 6px 20px var(--neon-glow);
+    }
+
+    body.menu-open {
+        overflow: hidden;
+    }
+
+    @media (max-width: 850px) {
+        .nav-list,
+        .login-btn {
+            display: none;
+        }
+
+        .menu-toggle {
+            display: inline-flex;
+        }
+
+        .logo-text {
+            font-size: 18px;
+        }
+
+        .main-header {
+            padding: 10px 4%;
+        }
+    }
+
+    @media (min-width: 851px) {
+        .mobile-menu,
+        .mobile-overlay {
+            display: none;
+        }
+    }
+</style>
+
+<header class="main-header" id="mainHeader">
+    <a href="index.html" class="logo-box">
+        <div class="logo-image-container">
+            <img src="medai/modern-abstract-sport-stylish-background-with-neon-lights-dark-backdrop-night-race-advertising_348818-1241.jpg" alt="Logo">
+        </div>
+        <span class="logo-text">براندات رياضية</span>
+    </a>
+
+    <div class="nav-wrapper">
+        <nav>
+            <ul class="nav-list">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="products.html">المنتجات</a></li>
+                <li><a href="brands.html">الماركات</a></li>
+                <li><a href="offers.html">تخفيضات</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+            </ul>
+        </nav>
+
+        <a href="login.html" class="login-btn">تسجيل دخول</a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu" type="button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-top">
+        <div class="mobile-menu-title">القائمة</div>
+        <button class="mobile-close" id="mobileClose" aria-label="إغلاق القائمة" type="button">×</button>
+    </div>
+
+    <nav>
+        <ul class="mobile-nav-list">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="products.html">المنتجات</a></li>
+            <li><a href="brands.html">الماركات</a></li>
+            <li><a href="offers.html">تخفيضات</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+        </ul>
+    </nav>
+
+    <a href="login.html" class="mobile-login">تسجيل دخول</a>
+</aside>
+
+<script>
+    (function () {
+        const header = document.getElementById('mainHeader');
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+
+        const desktopLinks = document.querySelectorAll('.nav-list a');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-list a');
+
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const mobileClose = document.getElementById('mobileClose');
+
+        function setActiveLinks(links) {
+            links.forEach(link => {
+                const linkPage = link.getAttribute('href');
+                if (linkPage === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        setActiveLinks(desktopLinks);
+        setActiveLinks(mobileLinks);
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+
+        function openMenu() {
+            mobileMenu.classList.add('open');
+            mobileOverlay.classList.add('show');
+            menuToggle.classList.add('active');
+            menuToggle.setAttribute('aria-expanded', 'true');
+            mobileMenu.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('menu-open');
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            mobileOverlay.classList.remove('show');
+            menuToggle.classList.remove('active');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            mobileMenu.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('menu-open');
+        }
+
+        function toggleMenu() {
+            if (mobileMenu.classList.contains('open')) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        mobileClose.addEventListener('click', closeMenu);
+        mobileOverlay.addEventListener('click', closeMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeMenu();
+            }
+        });
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 850) {
+                closeMenu();
+            }
+        });
+
+        console.log("تم تحديث الشريط العلوي مع قائمة جوال احترافية بنجاح.");
+    })();
+</script>
